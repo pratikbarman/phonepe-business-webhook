@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Disclaimer — PhonePe Business Webhook</title>
+  <style>
+    :root {
+      --color-bg: #ffffff;
+      --color-surface: #f5f6f8;
+      --color-text: #1a1a1a;
+      --color-muted: #6b7280;
+      --color-primary: #5b47fb;
+      --color-border: #e2e4e9;
+      --radius: 10px;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #1e1f22;
+        --color-surface: #26272b;
+        --color-text: #f2f2f2;
+        --color-muted: #9aa0ab;
+        --color-border: #3a3b3f;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px 64px;
+      font-family: var(--font-family);
+      background: var(--color-bg);
+      color: var(--color-text);
+    }
+
+    .page {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+    }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px 28px;
+    }
+
+    h1 {
+      font-size: 20px;
+      margin: 0 0 16px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-text);
+    }
+
+    strong {
+      color: var(--color-primary);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--color-muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      color: var(--color-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" class="brand-logo" />
+      <span class="brand-name">PhonePe Business Webhook</span>
+    </div>
+
+    <div class="card">
+      <h1>Disclaimer</h1>
+
+      <p>This plugin is <strong>not an official product of PhonePe Business</strong> and is <strong>not affiliated with, endorsed by, or sponsored by PhonePe</strong> in any way.</p>
+
+      <p>This plugin is provided "as is" for convenience and automation purposes only. By using this plugin, you acknowledge and agree that you do so <strong>entirely at your own risk</strong>.</p>
+
+      <p>The developer shall <strong>not be held responsible or liable</strong> for any direct, indirect, incidental, consequential, or financial damages, including but not limited to data loss, business interruption, account suspension, account restrictions, or any other issues arising from the use or inability to use this plugin.</p>
+
+      <p>PhonePe may update its website, APIs, security mechanisms, or policies at any time, which may cause this plugin to stop working or function incorrectly. The developer is under no obligation to maintain compatibility or provide continuous updates.</p>
+
+      <p>By installing or using this plugin, you acknowledge that you have read, understood, and agreed to this disclaimer.</p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PhonePe Business Webhook</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="brand">
+    <img src="icons/icon48.png" alt="" class="brand-logo" />
+    <span class="brand-name">PhonePe Business Webhook</span>
+    <span class="disclaimer">Unofficial extension <a href="disclaimer.html" target="_blank" class="disclaimer-link">Read disclaimer</a></span>
+  </div>
+
+  <header class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="sync" role="tab" aria-selected="true">Sync</button>
+    <button class="tab-btn" data-tab="history" role="tab" aria-selected="false">History</button>
+    <button class="tab-btn" data-tab="settings" role="tab" aria-selected="false">Settings</button>
+  </header>
+
+  <main>
+    <div id="error-banner" class="banner banner-error hidden" role="alert"></div>
+
+    <section id="panel-sync" class="panel active">
+      <div class="status-card">
+        <div class="status-row">
+          <span class="status-label">Status</span>
+          <span id="statusText" class="status-value">Idle</span>
+        </div>
+        <div class="status-row">
+          <span class="status-label">Monitoring</span>
+          <span id="watchdogText" class="status-value muted">Checking…</span>
+        </div>
+        <div id="progressText" class="status-progress"></div>
+      </div>
+      <div class="btn-row">
+        <button id="syncNowBtn" class="btn btn-primary">Force Rescan Now</button>
+        <button id="cancelBtn" class="btn btn-secondary hidden">Cancel</button>
+      </div>
+      <p class="muted">Syncing happens automatically while this page is open — this button just forces an immediate check.</p>
+      <div class="stats-grid" id="statsGrid"></div>
+    </section>
+
+    <section id="panel-history" class="panel">
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+
+    <section id="panel-settings" class="panel">
+      <p class="muted">
+        This extension only monitors <strong>business.phonepe.com/transactions/live</strong> and
+        <strong>/transactions/history</strong>. The transaction table is detected automatically —
+        configure only the webhook below.
+      </p>
+      <form id="settings-form">
+        <fieldset>
+          <legend>Webhook</legend>
+          <label>
+            Webhook URL
+            <input type="url" id="webhookUrl" placeholder="https://hooks.example.com/ingest" required />
+          </label>
+          <label>
+            Method
+            <select id="webhookMethod">
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+            </select>
+          </label>
+          <label>
+            Authentication
+            <select id="authType">
+              <option value="none">None</option>
+              <option value="bearer">Bearer Token</option>
+              <option value="apiKey">API Key</option>
+            </select>
+          </label>
+          <label id="authTokenField" class="hidden">
+            Bearer token
+            <input type="password" id="authToken" />
+          </label>
+          <label id="apiKeyHeaderField" class="hidden">
+            API key header name
+            <input type="text" id="apiKeyHeaderName" placeholder="X-API-Key" />
+          </label>
+          <label id="apiKeyValueField" class="hidden">
+            API key value
+            <input type="password" id="apiKeyValue" />
+          </label>
+        </fieldset>
+
+        <button type="submit" id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="credit">Developed By Pratik</footer>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

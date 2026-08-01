@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "PhonePe Business Webhook",
+  "version": "1.2.0",
+  "description": "Unofficial, not affiliated with PhonePe. Monitors the PhonePe Business live and history transactions pages via network interception and syncs newly discovered transactions to a configured webhook.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://business.phonepe.com/transactions/live*",
+    "https://business.phonepe.com/transactions/history*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://business.phonepe.com/transactions/live*",
+        "https://business.phonepe.com/transactions/history*"
+      ],
+      "js": ["network-interceptor.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://business.phonepe.com/transactions/live*",
+        "https://business.phonepe.com/transactions/history*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["network-monitor.js", "utils.js"],
+      "matches": ["https://business.phonepe.com/*"]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
